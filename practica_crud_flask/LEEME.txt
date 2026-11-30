@@ -1,0 +1,34 @@
+PRÁCTICA CRUD FLASK + MYSQL (XAMPP)
+===================================
+
+Requisitos
+- Python 3.10 o superior
+- XAMPP (Apache y MySQL)
+
+Pasos para ejecutar
+1. Abra XAMPP e inicie Apache y MySQL.
+2. En http://localhost/phpmyadmin vaya a "Importar", elija el archivo
+   academico.sql y presione "Continuar". Se crea la base "academico" con las
+   tablas carreras y estudiantes (InnoDB) y datos de ejemplo.
+3. En una terminal, dentro de la carpeta del proyecto:
+
+   Windows:
+     python -m venv venv
+     venv\Scripts\activate
+   Linux / macOS:
+     python3 -m venv venv
+     source venv/bin/activate
+
+   pip install -r requirements.txt
+
+4. Ejecute:  python app.py
+5. Abra en el navegador: http://127.0.0.1:5000
+
+Conexión a la base de datos (db.py): host localhost, usuario root, sin contraseña,
+base "academico".
+
+Estructura
+- app.py          Configuración de Flask y rutas (sin SQL)
+- db.py           Conexión y todas las consultas SQL (con cursor y parámetros)
+- templates/      Plantillas HTML con Bootstrap 5
+- academico.sql   Base de datos exportada

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ carrera.nombre }}{% endblock %}
+{% block contenido %}
+<h2>{{ carrera.nombre }}</h2>
+<p class="text-muted">{{ carrera.descripcion or 'Sin descripción' }}</p>
+
+<h4 class="mt-4">Estudiantes ({{ estudiantes|length }})</h4>
+<table class="table table-striped">
+  <thead class="table-dark"><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Correo</th></tr></thead>
+  <tbody>
+    {% for e in estudiantes %}
+    <tr><td>{{ e.id }}</td><td>{{ e.nombre }}</td><td>{{ e.apellido }}</td><td>{{ e.correo }}</td></tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center text-muted">Esta carrera no tiene estudiantes.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('listar_carreras') }}" class="btn btn-secondary">Volver</a>
+{% endblock %}
